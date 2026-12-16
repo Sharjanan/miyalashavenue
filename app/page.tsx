@@ -1,5 +1,17 @@
 import Image from "next/image";
-import { ArrowRight, AtSign, Mail, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  CircleDollarSign,
+  Clock,
+  Mail,
+  MapPin,
+  SquareX,
+  type LucideIcon,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { InstagramIcon, TikTokIcon } from "@/components/brand-icons";
+import { Location } from "@/components/location";
 import { Wordmark } from "@/components/wordmark";
 
 const BOOKING_URL = "https://miyalashavenue.as.me/schedule/7e1b2b0e";
@@ -13,19 +25,121 @@ const services = [
   { name: "Wispy Sets", detail: "Custom spikes and texture", price: "From $110" },
 ];
 
-const informationPanels = [
-  { src: "/booking-reference-3.png", alt: "Miya Lash Avenue booking policies" },
-  { src: "/booking-reference-4.png", alt: "How to prepare before your lash appointment" },
-  { src: "/booking-reference-5.png", alt: "Important lash appointment reminders" },
+const policies: { icon: LucideIcon; title: string; body: ReactNode }[] = [
+  {
+    icon: CalendarCheck,
+    title: "Appointments",
+    body: (
+      <>
+        You must have <b>40% of lashes remaining</b> for a refill appointment. Anything less will be
+        considered a <b>full set</b>.
+      </>
+    ),
+  },
+  {
+    icon: CircleDollarSign,
+    title: "Deposit",
+    body: (
+      <>
+        A non-refundable <b>$25 deposit</b> is required to book. Remaining balance is <b>cash only</b>.{" "}
+        <b>No refunds issued</b>.
+      </>
+    ),
+  },
+  {
+    icon: Clock,
+    title: "Late arrivals",
+    body: (
+      <>
+        10-minute grace period allowed. <b>After 20 minutes</b>, appointment will be <b>cancelled</b> and a{" "}
+        <b>$25 fee applies</b>.
+      </>
+    ),
+  },
+  {
+    icon: SquareX,
+    title: "Cancellation",
+    body: (
+      <>
+        Cancel or reschedule at least <b>48 hours in advance</b>. Late cancellations or no-shows may result
+        in a <b>$25 fee</b> or being banned from future bookings.
+      </>
+    ),
+  },
 ];
+
+const beforeAppointment: { body: ReactNode; dark: boolean }[] = [
+  {
+    body: (
+      <>
+        <b>Arrive</b> with <b>no eye makeup</b> or <b>heavy skincare products</b> applied on the day of your
+        appointment.
+      </>
+    ),
+    dark: false,
+  },
+  { body: <><b>Avoid caffeine</b> to relax and prevent fluttering eyelids.</>, dark: false },
+  { body: <>Use the <b>washroom beforehand</b> before your service begins.</>, dark: false },
+  { body: <>I do <b>NOT work over another lash tech&apos;s work.</b></>, dark: true },
+  { body: <><b>Arrive</b> early to have the time to look for parking.</>, dark: true },
+  {
+    body: (
+      <>
+        Please contact me within <b>24 hours</b> if you experience any issues with your lashes.
+      </>
+    ),
+    dark: true,
+  },
+];
+
+const reminders = [
+  { text: "Inform us if you have allergies", dark: true },
+  { text: "No extra guests or pets allowed", dark: false },
+  { text: "Remove your contact lenses", dark: false },
+  { text: "Come with clean lashes", dark: true },
+  { text: "Inform us if you feel sick", dark: true },
+  { text: "Arrive on time", dark: false },
+];
+
+const contacts: { icon: ReactNode; label: string; href?: string }[] = [
+  { icon: <MapPin className="h-6 w-6" />, label: "Saint Leonard, QC H1Z 4C6", href: "#location" },
+  { icon: <InstagramIcon className="h-6 w-6" />, label: "@miyalashavenue", href: "https://instagram.com/miyalashavenue" },
+  { icon: <Mail className="h-6 w-6" />, label: "miyalashavenue@outlook.com", href: "mailto:miyalashavenue@outlook.com" },
+  { icon: <TikTokIcon className="h-5 w-5" />, label: "@spoily12", href: "https://www.tiktok.com/@spoily12" },
+];
+
+// Heavy uppercase line with a script word underneath, as in the booking graphics.
+function SectionTitle({ top, script }: { top: string; script: string }) {
+  return (
+    <h2 className="text-center">
+      <span className="font-display block text-4xl font-black uppercase leading-none sm:text-5xl">{top}</span>
+      <span className="-mt-1 block font-script text-7xl leading-none sm:-mt-2 sm:text-8xl">{script}</span>
+    </h2>
+  );
+}
+
+function ArchPhoto({ priority = false, className = "" }: { priority?: boolean; className?: string }) {
+  return (
+    <div className={`relative aspect-[278/400] overflow-hidden rounded-t-full ${className}`}>
+      <Image
+        src="/sharmiya.png"
+        alt="Sharmiya, lash artist and founder of Miya Lash Avenue"
+        fill
+        priority={priority}
+        sizes="(min-width: 1024px) 380px, 70vw"
+        className="object-cover"
+      />
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <main className="overflow-hidden bg-white text-black">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur-md">
-        <nav className="mx-auto flex h-24 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <nav className="mx-auto flex h-36 sm:h-48 max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="#top" aria-label="Miya Lash Avenue home">
-            <Wordmark compact />
+            <Wordmark compact priority />
           </a>
           <div className="hidden items-center gap-8 text-sm font-medium md:flex">
             <a href="#services" className="transition-opacity hover:opacity-55">Services</a>
@@ -44,8 +158,8 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <section id="top" className="relative flex min-h-[760px] items-center pt-28">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-28">
+      <section id="top" className="relative flex min-h-[760px] items-center pt-36 sm:pt-48">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:py-28">
           <div>
             <p className="font-display mb-7 text-xs font-bold uppercase tracking-[0.35em]">Saint-Leonard, Montreal</p>
             <h1 className="logo-display max-w-3xl text-[4.5rem] leading-[0.78] sm:text-[6.5rem] lg:text-[8rem]">
@@ -70,15 +184,9 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-xl border border-black/10 bg-[#fbfaf8] p-3 shadow-[18px_18px_0_#000] lg:mr-4">
-            <Image
-              src="/booking-reference-1.png"
-              alt="Meet Sharmiya, the artist behind Miya Lash Avenue"
-              width={1000}
-              height={500}
-              priority
-              className="h-auto w-full"
-            />
+          <div className="relative mx-auto w-full max-w-[360px]">
+            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full bg-black" aria-hidden />
+            <ArchPhoto priority className="border border-black/10" />
           </div>
         </div>
       </section>
@@ -117,66 +225,130 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Meet the artist */}
       <section id="artist" className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-10 text-center">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.35em]">The face behind the sets</p>
-            <h2 className="mt-2 font-script text-7xl leading-none sm:text-8xl">Meet the artist</h2>
-          </div>
-          <div className="overflow-hidden border border-black/15 bg-[#fbfaf8] shadow-[12px_12px_0_#000]">
-            <Image
-              src="/booking-reference-1.png"
-              alt="Sharmiya, lash artist and founder of Miya Lash Avenue"
-              width={1000}
-              height={500}
-              className="h-auto w-full"
-            />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[.75fr_1.25fr] md:gap-16">
+          <ArchPhoto className="mx-auto w-full max-w-[340px]" />
+          <div>
+            <h2 className="font-display text-center text-4xl font-black uppercase sm:text-5xl md:text-left">Meet the artist</h2>
+            <p className="mt-6 text-lg leading-8 tracking-wide text-black/80">
+              Sharmiya has been doing lash extensions since 2023 and has 2 years of experience working in a
+              salon environment. Passionate about helping every client feel confident and beautiful, she
+              focuses on enhancing your natural beauty while creating a comfortable and welcoming
+              experience. Using only the highest quality products, whether you prefer a subtle everyday look
+              or a bold glamorous set, Sharmiya customizes each lash set to fit your personal style and leave
+              you feeling your absolute best.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="policies" className="bg-black py-24 text-white sm:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-12 text-center">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.35em] text-white/55">Before you book</p>
-            <h2 className="mt-2 font-script text-7xl leading-none sm:text-8xl">Good to know</h2>
-          </div>
-          <div className="space-y-6">
-            {informationPanels.map((panel) => (
-              <div key={panel.src} className="overflow-hidden bg-[#fbfaf8] p-2">
-                <Image src={panel.src} alt={panel.alt} width={1000} height={500} className="h-auto w-full" />
+      <div id="policies" className="border-t border-black bg-[#fbfaf8]">
+        {/* Booking policies */}
+        <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+          <SectionTitle top="Booking" script="Policies" />
+          <div className="mt-14 grid gap-12 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {policies.map(({ icon: Icon, title, body }) => (
+              <div key={title}>
+                <Icon className="mx-auto h-14 w-14" strokeWidth={2.2} aria-hidden />
+                <h3 className="font-display mt-5 text-lg font-extrabold uppercase">{title}</h3>
+                <p className="mt-3 text-lg leading-7 tracking-wide [&_b]:font-bold">{body}</p>
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Before your lash appointment */}
+        <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+          <SectionTitle top="Before your" script="Lash appointment" />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {beforeAppointment.map((item, index) => (
+              <div
+                key={index}
+                className={`flex min-h-32 items-center justify-center border-2 border-black px-6 py-6 text-center text-lg leading-7 tracking-wide [&_b]:font-bold ${
+                  item.dark ? "bg-black text-white" : "bg-white"
+                }`}
+              >
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Important reminder */}
+        <section className="mx-auto max-w-5xl px-5 py-24 sm:px-8 sm:py-28">
+          <SectionTitle top="Important" script="Reminder" />
+          <div className="mt-14 grid gap-x-16 gap-y-6 sm:grid-cols-2">
+            {reminders.map((item) => (
+              <div
+                key={item.text}
+                className={`flex min-h-16 items-center justify-center border-2 border-black px-5 py-4 text-center text-lg tracking-wider ${
+                  item.dark ? "bg-black text-white" : "bg-white"
+                }`}
+              >
+                {item.text}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Contact information */}
+      <section id="contact" className="border-t border-black py-24 sm:py-32">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <SectionTitle top="Contact" script="Information" />
+          <ul className="mt-14 grid gap-x-16 gap-y-10 sm:grid-cols-2">
+            {contacts.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target={item.href?.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href?.startsWith("http") ? "noreferrer" : undefined}
+                  className="group flex items-center gap-4 text-lg tracking-wide sm:text-xl"
+                >
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-black text-white transition-transform group-hover:scale-105">
+                    {item.icon}
+                  </span>
+                  <span className="break-all group-hover:underline sm:break-normal">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section id="contact" className="py-24 sm:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="font-display text-xs font-bold uppercase tracking-[0.35em]">Questions?</p>
-            <h2 className="mt-2 font-script text-7xl leading-none sm:text-8xl">Let&apos;s connect</h2>
-            <div className="mt-10 space-y-5 text-lg">
-              <a href="mailto:miyalashavenue@outlook.com" className="flex items-center gap-4 hover:opacity-55"><Mail className="h-5 w-5" /> miyalashavenue@outlook.com</a>
-              <p className="flex items-center gap-4"><MapPin className="h-5 w-5" /> Saint-Leonard, QC H1Z 4C6</p>
-              <a href="https://instagram.com/miyalashavenue" target="_blank" rel="noreferrer" className="flex items-center gap-4 hover:opacity-55"><AtSign className="h-5 w-5" /> @miyalashavenue</a>
+      {/* Thank you / book */}
+      <section className="border-t border-black bg-[#fbfaf8] py-24 sm:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 md:grid-cols-[1.3fr_.7fr]">
+          <div className="text-center">
+            <p className="font-script text-8xl leading-none sm:text-9xl">Thank you</p>
+            <p className="font-display mt-2 text-2xl font-black uppercase tracking-[0.12em] sm:text-3xl">
+              For booking with me!
+            </p>
+            <p className="mt-8 text-lg uppercase tracking-wide">
+              Tag us to get featured
+              <span className="block">#MIYALASHAVENUE</span>
+            </p>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-9 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white hover:bg-black/75"
+            >
+              Begin Booking <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          {/* Phone frame */}
+          <div className="mx-auto w-full max-w-[260px] rotate-3 rounded-[2.5rem] bg-[#222] p-3 shadow-2xl">
+            <div className="relative aspect-[9/17] overflow-hidden rounded-[2rem]">
+              <Image src="/sharmiya.png" alt="" fill sizes="300px" className="origin-bottom scale-[1.3] object-cover" />
+              <div className="absolute left-1/2 top-0 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-[#222]" aria-hidden />
             </div>
           </div>
-          <div className="border border-black/10 bg-[#fbfaf8] p-2">
-            <Image src="/booking-reference-2.png" alt="Miya Lash Avenue contact information" width={1000} height={500} className="h-auto w-full" />
-          </div>
         </div>
       </section>
 
-      <section className="border-t border-black bg-[#fbfaf8] py-20">
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
-          <Wordmark />
-          <h2 className="mx-auto mt-10 max-w-3xl font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">Ready to book your next set?</h2>
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-9 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white hover:bg-black/75">
-            Begin Booking <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-      </section>
+      <Location />
 
       <footer className="bg-black px-5 py-8 text-center text-xs uppercase tracking-[0.18em] text-white/55">
         © {new Date().getFullYear()} Miya Lash Avenue · Saint-Leonard, Montreal
